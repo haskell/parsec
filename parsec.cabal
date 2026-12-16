@@ -120,6 +120,7 @@ test-suite parsec-tests
   main-is:          Main.hs
   other-modules:
     Bugs
+    Bugs.Bug194
     Bugs.Bug2
     Bugs.Bug35
     Bugs.Bug6
