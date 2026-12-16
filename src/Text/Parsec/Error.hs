@@ -216,12 +216,7 @@ showErrorMessages msgOr msgUnknown msgExpecting msgUnExpected msgEndOfInput msgs
 
       commasOr []       = ""
       commasOr [m]      = m
-      commasOr ms       = commaSep (init ms) ++ " " ++ msgOr ++ " " ++ last ms
-
-      commaSep          = separate ", " . clean
-
-      separate   _ []     = ""
-      separate   _ [m]    = m
-      separate sep (m:ms) = m ++ sep ++ separate sep ms
+      commasOr [m1, m2] = m1 ++ " " ++ msgOr ++ " " ++ m2
+      commasOr (m:ms)   = m ++ ", " ++ commasOr ms
 
       clean             = nub . filter (not . null)
